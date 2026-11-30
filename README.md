@@ -2,6 +2,16 @@
 
 Web pública de demostració educativa de CanSat, amb connexió opcional a una placa ESP32 real per USB i transmissió/recepció MQTT a través de WebSockets segurs.
 
+## Autoria i crèdits
+
+**Ideació, disseny pedagògic i coordinació del desenvolupament:** Ignasi Sánchez Rodríguez.
+
+**Marc educatiu:** Mentoria 4.0 — CRP Anoia.
+
+**Desenvolupament tecnològic:** assistit amb eines d'intel·ligència artificial, sota la direcció, supervisió i validació del mentor.
+
+Aquesta menció reconeix les aportacions a la proposta i al seu desenvolupament; no estableix una declaració de titularitat exclusiva ni substitueix els crèdits de les llibreries, eines o recursos de tercers.
+
 ## Què funciona
 
 - **Demostració sense maquinari:** dues missions fictícies (INS Vallbona d'Anoia i Escola Pia), gràfics, reproducció, CSV i laboratori de comparació.
