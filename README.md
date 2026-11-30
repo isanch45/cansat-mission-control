@@ -10,6 +10,10 @@ Web pública de demostració educativa de CanSat, amb connexió opcional a una p
 - **Històric local:** els vols reals es guarden a IndexedDB al navegador en aturar l'enregistrament. No s'envien a GitHub.
 - **CSV:** exportació de dades reals, importació de dades històriques externes i representació de gràfics.
 
+## Exemple d'ESP32 amb sensor BME280
+
+L'esbós [esp32-bme280-json.ino](examples/esp32-bme280-json.ino) emet per USB les lectures reals de temperatura i pressió en format JSON, i calcula una altitud baromètrica orientativa. Abans de carregar-lo cal instal·lar les llibreries Adafruit BME280 i Adafruit Unified Sensor, verificar els pins I2C de la placa i calibrar la pressió de referència al nivell del mar. El codi no incorpora GPS ni transmissor de ràdio: la publicació MQTT la fa el navegador, amb connexió WSS configurada per l'usuari.
+
 ## Protocol de dades per a l'ESP32
 
 Enviar **una línia JSON per lectura**, finalitzada amb \n, a 115200 bauds (o 9600, seleccionat a la web):
