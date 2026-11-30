@@ -18,9 +18,21 @@
     lastRender: 0
   };
 
+  let trailingRefresh = null;
   function refresh(force) {
     const now = performance.now();
-    if (force || now - rt.lastRender > 220) { rt.lastRender = now; render(); }
+    const remaining = 220 - (now - rt.lastRender);
+    if (force || remaining <= 0) {
+      if (trailingRefresh !== null) { clearTimeout(trailingRefresh); trailingRefresh = null; }
+      rt.lastRender = now;
+      render();
+    } else if (trailingRefresh === null) {
+      trailingRefresh = setTimeout(function () {
+        trailingRefresh = null;
+        rt.lastRender = performance.now();
+        render();
+      }, remaining + 5);
+    }
   }
   function warn(message) {
     rt.serialStatus = message;
